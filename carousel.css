@@ -1,0 +1,83 @@
+    /* ===== Carousel CSS ===== */
+.carousel {
+  position: relative; 
+  overflow: visible;
+  max-width: 800px;
+  margin: 3rem auto;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  background: var(--surface, #fff);
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.6s ease-in-out;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  background: var(--surface, #fff);
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid #eee;
+}
+
+.caption {
+  margin: 1rem 0;
+  font-size: 1rem;
+  color: var(--text, #333);
+}
+
+/* Carousel Buttons */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  font-size: 1.5rem;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(79,70,229,0.12);
+  transition: background var(--t), color var(--t), box-shadow var(--t);
+}
+
+.carousel-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(79,70,229,0.25);
+}
+
+/* Dark mode */
+.dark .carousel-btn {
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--edge-strong);
+  box-shadow: 0 4px 14px rgba(155,123,255,0.18);
+}
+
+.dark .carousel-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(155,123,255,0.3);
+}
+
+.carousel-viewport {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.carousel-btn.prev { left: -68px; position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; }
+.carousel-btn.next { right: -68px; position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; }
+
+@media (max-width: 640px) {
+  .carousel-btn.prev { left: 8px; }
+  .carousel-btn.next { right: 8px; }
+}

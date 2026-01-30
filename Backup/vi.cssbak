@@ -1,0 +1,477 @@
+:root{
+  /* Light (default) */
+  --bg:#F7F7F8; --surface:#FFFFFF;
+  --text:#0F172A; --muted:#5B6472;
+  --edge:#E7E8EC; --edge-strong:#D8DAE0;
+  --accent:#4F46E5; --accent-hover:#4338CA;
+  --radius:14px; --container:1120px;
+  --t:180ms cubic-bezier(.2,.9,.3,1);
+}
+
+/* ======================
+   Base
+   ====================== */
+*{box-sizing:border-box}
+html,body{height:100%}
+body {
+  min-height: 100vh; 
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a{ color: color-mix(in srgb, var(--accent) 90%, #fff 10%); text-decoration:none }
+a:hover{ color:var(--accent-hover) }
+
+.container{ max-width:var(--container); margin:28px auto; padding:0 20px 80px }
+section{ margin-top:42px }
+section + section{ border-top:1px solid var(--edge); padding-top:28px }
+
+.hero-card {
+  position: relative;
+}
+
+.hero-logo {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 48px;
+  height: auto;
+}
+
+.hero-logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 4px rgba(155, 123, 255, 0.5));
+}
+main {
+  flex: 1;
+  padding-bottom: 60px; 
+}
+
+/* ===== Backgrounds ===== */
+html:not(.dark) body {
+  background: var(--bg);
+}
+
+html:not(.dark) body::before,
+.dark body::before {
+  content: none;
+}
+
+.dark body {
+  background: var(--bg);
+}
+
+.dark body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0,0,0,0.88);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+/* =========================
+ Mobile perf
+=========================*/
+@media (max-width: 900px) {
+  .hero-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    max-width: 100%;
+    margin: 40px auto;
+    gap: 20px;
+    border: 1px solid #E2E5EE;
+  }
+  .hero-logo {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 70px;
+    height: auto;
+  }
+  .hero-logo img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .hero-avatar {
+    margin-bottom: 16px !important;
+  }
+  .hero-text {
+    text-align: center !important;
+  }
+  .projects-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  .projects-header h2 {
+    margin-bottom: 12px !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+  .projects-header .filters {
+    display: flex !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    margin: 0 auto 16px auto !important;
+  }
+  .card {
+    text-align: center !important;
+  }
+  .card-actions {
+    justify-content: center !important;
+  }
+  .nav-inner {
+    max-width: 100% !important;
+    padding: 12px 16px !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+  }
+  .brand {
+    flex-basis: 100% !important;
+    text-align: center !important;
+    margin-bottom: 8px !important;
+  }
+  .links {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 10px !important;
+  }
+}
+
+/* ======================
+   Nav
+   ====================== */
+.nav{
+  position:sticky; top:0; z-index:60;
+  backdrop-filter:blur(6px);
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  border-bottom:1px solid var(--edge);
+}
+.nav-inner{
+  max-width:var(--container); margin:0 auto; padding:12px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.brand{ font-weight:800; color:var(--text); letter-spacing:.4px }
+.links{ display:flex; gap:12px; align-items:center }
+.links a{
+  color:var(--muted); padding:6px 8px; border-radius:8px;
+  transition:color var(--t), background var(--t);
+}
+.links a:hover{ color:var(--accent); background:color-mix(in srgb, var(--accent) 6%, transparent) }
+.theme-btn{ border:0; background:transparent; padding:6px 8px; cursor:pointer; color:var(--muted) }
+
+/* ======================
+   Hero Card
+   ====================== */
+.hero-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  max-width: 100%;
+  margin: 40px auto;
+  gap: 20px;
+  border: 1px solid #E2E5EE;
+}
+.hero-avatar img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e0d4f7;
+  border: 2px solid #cbb9f0;
+}
+.hero-text h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--text);
+}
+.hero-text p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+html:not(.dark) .hero-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f3ecff 100%);
+  border: 1px solid #d5c3f5;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.08);
+}
+html:not(.dark) .hero-text h2 { color: var(--text); }
+html:not(.dark) .hero-text p { color: var(--muted); }
+.dark .hero-card {
+  background: linear-gradient(180deg, #1a1b26 0%, #2a2238 100%);
+  border: 1px solid #3b2f4f;
+  box-shadow: 0 12px 28px rgba(155, 123, 255, 0.18);
+}
+.dark .hero-text h2 { color: var(--text); }
+.dark .hero-text p { color: var(--muted); }
+
+/* ======================
+   Projects
+   ====================== */
+.projects-header{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin:16px 0 14px }
+.filters{ display:flex; gap:8px }
+.filter{
+  background:transparent; border:1px solid transparent; padding:6px 10px; border-radius:999px; cursor:pointer; color:var(--muted);
+}
+.filter.active{
+  border-color:color-mix(in srgb, var(--accent) 14%, transparent);
+  color:var(--accent);
+  background:color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+/* ======================
+   Grid
+   ====================== */
+
+.grid {
+  display: grid;
+  width: 100%;                  /* 👈 force full width always */
+  max-width: var(--container);  /* 👈 still center within container */
+  margin: 0 auto;
+  gap: 24px;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.no-projects {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  font-size: 1rem;
+  padding: 40px 0;
+}
+
+@media(min-width:740px){ 
+  .grid { grid-template-columns: repeat(2, minmax(0,1fr)) } 
+}
+@media(min-width:1024px){ 
+  .grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap:28px } 
+}
+
+
+/* ======================
+   Card
+   ====================== */
+.card {
+  padding: 22px;
+  border-radius: 16px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.98));
+  border: 1px solid rgba(226, 229, 238, 0.7);
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.08);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card:hover {
+  box-shadow: 0 10px 28px rgba(79, 70, 229, 0.12);
+  transform: translateY(-4px);
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.card-title { margin: 0.2rem 0 8px; font-size: 1.05rem; font-weight: 700; }
+.card-desc { color: var(--muted); margin: 6px 0 12px; font-size: 0.96rem; }
+.card-actions { display: flex; gap: 10px; margin-top: 12px; }
+
+/* ======================
+   Buttons
+   ====================== */
+.btn{ display:inline-block; padding:8px 12px; border-radius:10px; font-weight:600; }
+.btn{ background:var(--accent); color:#fff; border:1px solid var(--accent) }
+.btn:hover{ background:var(--accent-hover); border-color:var(--accent-hover) }
+.btn.ghost{ background:#fff; color:var(--accent); border:1px solid color-mix(in srgb, var(--accent) 14%, transparent) }
+.dark .btn.ghost{ background:var(--surface) }
+
+/* ======================
+   Tag
+   ====================== */
+.tag{
+  background: color-mix(in srgb, var(--surface) 80%, var(--edge) 20%);
+  color: color-mix(in srgb, var(--text) 80%, #bbb 20%);
+  border-color: color-mix(in srgb, var(--edge) 80%, transparent);
+}
+.dark .tag{ background:#1B1C27; color:#D5D7E0; border-color:var(--edge-strong) }
+
+/* ======================
+   Helpers
+   ====================== */
+@media (prefers-reduced-motion: reduce){
+  .card, .links a { transition:none !important; transform:none !important; }
+}
+.visually-hidden{ position:absolute !important; height:1px; width:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap; }
+
+/* ======================
+   Theme toggle
+   ====================== */
+.theme-toggle{
+  display:inline-grid; place-items:center;
+  width:40px; height:40px; padding:6px;
+  border-radius:50%;
+  border:1px solid color-mix(in srgb, var(--edge) 80%, transparent);
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  cursor:pointer; color:var(--muted);
+  transition: background .18s ease, transform .12s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.theme-toggle:hover{ transform:translateY(-2px); box-shadow:0 6px 18px rgba(17,24,39,0.06); color:var(--accent); border-color:color-mix(in srgb, var(--accent) 12%, transparent) }
+.theme-toggle:active{ transform:translateY(0) }
+.theme-toggle .icon{ display:block; width:16px; height:16px; transition: opacity .18s ease, transform .18s ease; }
+.theme-toggle .sun{ opacity:0; transform:scale(.8) translateY(-2px) }
+.dark .theme-toggle .sun{ opacity:1; transform:scale(1) translateY(0) }
+.dark .theme-toggle .moon{ opacity:0; transform:scale(.8) translateY(2px) }
+
+/* ======================
+   Avatars & Headings
+   ====================== */
+.avatar{
+  width:40px; height:40px; border-radius:50%;
+  display:grid; place-items:center;
+  font-weight:800; letter-spacing:.5px;
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  color:#fff; border:1px solid var(--edge);
+  box-shadow:inset 0 8px 20px rgba(4,6,20,.18), 0 6px 14px rgba(4,6,20,.12);
+  margin-bottom:12px;
+}
+h1, h2, .card-title{ color: color-mix(in srgb, var(--text) 96%, #000 4%) }
+.projects-header h2::before,
+.about h2::before,
+.resume h2::before,
+.school h2::before,
+.contact h2::before{
+  content:""; display:inline-block; width:6px; height:6px; border-radius:50%;
+  background:var(--accent); margin-right:10px; transform:translateY(-2px);
+  box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* ======================
+   DARK MODE BASE
+   ====================== */
+.dark{
+  --bg:#0E0E14;
+  --surface:#191B26;
+  --edge:#2A2D3A; 
+  --edge-strong:#35394A;
+  --text:#F2F3F7;
+  --muted:#B8BFD2;
+  --accent:#9B7BFF; --accent-hover:#8D6EF2;
+}
+
+/* ======================
+   Footer
+   ====================== */
+.footer {
+  margin-top: auto;
+  padding: 20px;
+  margin-bottom: 40px;
+  border-radius: 16px;
+  max-width: var(--container);
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.footer .container {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.footer h2 {
+  margin: 0 0 6px 0;
+  font-size: 1rem;
+}
+.footer p {
+  margin: 2px 0;
+}
+html:not(.dark) .footer {
+  background: linear-gradient(180deg, #ffffff 0%, #ede3ff 100%);
+  border: 1px solid #d5c3f5;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.08);
+  color: var(--text);
+}
+.dark .footer {
+  background: linear-gradient(180deg, #1a1b26 0%, #2a2238 100%);
+  border: 1px solid #3b2f4f;
+  box-shadow: 0 8px 22px rgba(155, 123, 255, 0.18);
+  color: var(--muted);
+}
+.footer a {
+  color: var(--accent);
+  font-weight: 600;
+}
+.footer a:hover { color: var(--accent-hover); }
+
+/* ============================================
+   FINAL OVERRIDES — Cards & Hero
+   ============================================ */
+html:not(.dark) .hero{
+  background-image: linear-gradient(180deg, #ffffff 0%, #ede3ff 100%) !important;
+  border: 1px solid #d5c3f5 !important;
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.08) !important;
+  border-radius: 18px !important;
+}
+html:not(.dark) .card{
+  background-image: linear-gradient(180deg, #ffffff 0%, #e5dbff 100%) !important;
+  border: 1px solid #cbb9f0 !important;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.10) !important;
+}
+html:not(.dark) .card:hover,
+html:not(.dark) .card:focus-within{
+  background-image: linear-gradient(180deg, #ffffff 0%, #dcc8ff 100%) !important;
+  border-color: #bfa3f0 !important;
+  box-shadow: 0 14px 32px rgba(79, 70, 229, 0.15) !important;
+  transform: translateY(-4px) !important;
+}
+.dark .hero{
+  background-image: linear-gradient(180deg, #191b26 0%, #241b33 100%) !important;
+  border: 1px solid #2e2340 !important;
+  box-shadow: 0 12px 28px rgba(155, 123, 255, 0.15) !important;
+  border-radius: 18px !important;
+}
+.dark .card{
+  background-image: linear-gradient(180deg, #1a1b26 0%, #2a2238 100%) !important;
+  border: 1px solid #3b2f4f !important;
+  box-shadow: 0 12px 28px rgba(155, 123, 255, 0.18) !important;
+}
+.dark .card:hover,
+.dark .card:focus-within{
+  background-image: linear-gradient(180deg, #1f1b2f 0%, #352a4d 100%) !important;
+  border-color: #6b55a9 !important;
+  box-shadow: 0 18px 40px rgba(155, 123, 255, 0.25) !important;
+  transform: translateY(-4px) !important;
+}
+html:not(.dark) .links a:hover {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, #fff 88%);
+  box-shadow: 0 0 6px rgba(79, 70, 229, 0.25);
+}
+html:not(.dark) .nav {
+  background: rgba(255,255,255,0.95);
+  border-bottom: 1px solid #D6DCE8;
+  box-shadow: 0 2px 8px rgba(79,70,229,0.05);
+}
